@@ -1,0 +1,785 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.3 (Python 3.12.2 on darwin)" generated="2025-06-18T12:55:01.913989" rpa="false" schemaversion="5">
+<suite id="s1" name="Tests" source="/Users/haniapn/Documents/LEARNING/ROBOT FRAMEWORK/ecommerce/tests">
+<suite id="s1-s1" name="Checkout Test" source="/Users/haniapn/Documents/LEARNING/ROBOT FRAMEWORK/ecommerce/tests/checkout_test.robot">
+<kw name="Login to Application" owner="login_keywords" type="SETUP">
+<kw name="Open Browser To Login Page" owner="login_keywords">
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2025-06-18T12:55:02.058721" level="INFO">${options} = &lt;selenium.webdriver.chrome.options.Options object at 0x10694ed80&gt;</msg>
+<var>${options}</var>
+<arg>sys.modules['selenium.webdriver'].ChromeOptions()</arg>
+<arg>sys, selenium.webdriver</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2025-06-18T12:55:02.058578" elapsed="0.000163"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--headless</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="PASS" start="2025-06-18T12:55:02.058809" elapsed="0.000062"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--no-sandbox</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="PASS" start="2025-06-18T12:55:02.058918" elapsed="0.000049"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--disable-dev-shm-usage</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="PASS" start="2025-06-18T12:55:02.059007" elapsed="0.000042"/>
+</kw>
+<kw name="Create Webdriver" owner="SeleniumLibrary">
+<msg time="2025-06-18T12:55:02.059169" level="INFO">Creating an instance of the Chrome WebDriver.</msg>
+<arg>Chrome</arg>
+<arg>options=${options}</arg>
+<doc>Creates an instance of Selenium WebDriver.</doc>
+<status status="PASS" start="2025-06-18T12:55:02.059093" elapsed="4.296630"/>
+</kw>
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2025-06-18T12:55:06.356378" level="INFO">Opening url 'https://qa-practice.netlify.app/auth_ecommerce'</msg>
+<arg>${LOGIN_URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2025-06-18T12:55:06.356136" elapsed="7.233484"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2025-06-18T12:55:13.591644" elapsed="0.022816"/>
+</kw>
+<status status="PASS" start="2025-06-18T12:55:02.058229" elapsed="11.556491"/>
+</kw>
+<kw name="Input Login Credentials" owner="login_keywords">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-06-18T12:55:13.616478" level="INFO">Typing text 'admin@admin.com' into text field 'id=email'.</msg>
+<arg>id=email</arg>
+<arg>${EMAIL}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-06-18T12:55:13.615463" elapsed="0.132480"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-06-18T12:55:13.748247" level="INFO">Typing text 'admin123' into text field 'id=password'.</msg>
+<arg>id=password</arg>
+<arg>${PASSWORD}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-06-18T12:55:13.748088" elapsed="0.083263"/>
+</kw>
+<status status="PASS" start="2025-06-18T12:55:13.615122" elapsed="0.216305"/>
+</kw>
+<kw name="Submit Form" owner="login_keywords">
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2025-06-18T12:55:13.832013" level="INFO">Clicking button 'id=submitLoginBtn'.</msg>
+<arg>id=submitLoginBtn</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2025-06-18T12:55:13.831790" elapsed="0.036547"/>
+</kw>
+<status status="PASS" start="2025-06-18T12:55:13.831526" elapsed="0.036880"/>
+</kw>
+<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
+<arg>id=prooood</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2025-06-18T12:55:13.868507" elapsed="0.005216"/>
+</kw>
+<status status="PASS" start="2025-06-18T12:55:02.058079" elapsed="11.815717"/>
+</kw>
+<test id="s1-s1-t1" name="Checkout With Random Product" line="9">
+<kw name="Pick Random Product And Add To Cart" owner="checkout_keywords">
+<kw name="Get WebElements" owner="SeleniumLibrary">
+<msg time="2025-06-18T12:55:13.882289" level="INFO">${shop_items} = [&lt;selenium.webdriver.remote.webelement.WebElement (session="563f1267b8ec3964b79d92f003d98bb0", element="f.030C42536DF7838F89969EE8B7E21367.d.0291D281D87EDC75D0464CAC678E6432.e.29")&gt;, &lt;selenium.webdriv...</msg>
+<var>${shop_items}</var>
+<arg>xpath=//div[contains(@class, 'shop-item')]</arg>
+<doc>Returns a list of WebElement objects matching the ``locator``.</doc>
+<status status="PASS" start="2025-06-18T12:55:13.874567" elapsed="0.007768"/>
+</kw>
+<kw name="Get Length" owner="BuiltIn">
+<msg time="2025-06-18T12:55:13.882811" level="INFO">Length is 11.</msg>
+<msg time="2025-06-18T12:55:13.882866" level="INFO">${total} = 11</msg>
+<var>${total}</var>
+<arg>${shop_items}</arg>
+<doc>Returns and logs the length of the given item as an integer.</doc>
+<status status="PASS" start="2025-06-18T12:55:13.882502" elapsed="0.000375"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2025-06-18T12:55:13.883448" level="INFO">${RANDOM INDEX} = 5</msg>
+<var>${RANDOM INDEX}</var>
+<arg>random.randint(0, ${total} - 1)</arg>
+<arg>modules=random</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2025-06-18T12:55:13.882950" elapsed="0.000512"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-06-18T12:55:13.884068" level="INFO">${title_xpath} = (//div[contains(@class,'shop-item')])[6]//span[@class='shop-item-title']</msg>
+<var>${title_xpath}</var>
+<arg>(//div[contains(@class,'shop-item')])[${RANDOM INDEX + 1}]//span[@class='shop-item-title']</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-06-18T12:55:13.883529" elapsed="0.000555"/>
+</kw>
+<kw name="Get WebElement" owner="SeleniumLibrary">
+<msg time="2025-06-18T12:55:13.892379" level="INFO">${title_element} = &lt;selenium.webdriver.remote.webelement.WebElement (session="563f1267b8ec3964b79d92f003d98bb0", element="f.030C42536DF7838F89969EE8B7E21367.d.0291D281D87EDC75D0464CAC678E6432.e.40")&gt;</msg>
+<var>${title_element}</var>
+<arg>xpath=${title_xpath}</arg>
+<doc>Returns the first WebElement matching the given ``locator``.</doc>
+<status status="PASS" start="2025-06-18T12:55:13.884249" elapsed="0.008160"/>
+</kw>
+<kw name="Get Text" owner="SeleniumLibrary">
+<msg time="2025-06-18T12:55:13.900150" level="INFO">${product_title} = Samsung Galaxy A32, 128GB, White</msg>
+<var>${product_title}</var>
+<arg>${title_element}</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-06-18T12:55:13.892517" elapsed="0.007659"/>
+</kw>
+<kw name="Set Suite Variable" owner="BuiltIn">
+<msg time="2025-06-18T12:55:13.900514" level="INFO">${PRODUCT_TITLE} = Samsung Galaxy A32, 128GB, White</msg>
+<arg>${PRODUCT_TITLE}</arg>
+<arg>${product_title}</arg>
+<doc>Makes a variable available everywhere within the scope of the current suite.</doc>
+<status status="PASS" start="2025-06-18T12:55:13.900318" elapsed="0.000225"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>\n&gt;&gt;&gt; Produk yang dipilih: ${PRODUCT_TITLE}</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2025-06-18T12:55:13.900628" elapsed="0.000138"/>
+</kw>
+<kw name="Get WebElement" owner="SeleniumLibrary">
+<msg time="2025-06-18T12:55:13.909810" level="INFO">${add_button} = &lt;selenium.webdriver.remote.webelement.WebElement (session="563f1267b8ec3964b79d92f003d98bb0", element="f.030C42536DF7838F89969EE8B7E21367.d.0291D281D87EDC75D0464CAC678E6432.e.41")&gt;</msg>
+<var>${add_button}</var>
+<arg>xpath=(//div[contains(@class,'shop-item')])[${RANDOM INDEX + 1}]//button[contains(@class, 'shop-item-button')]</arg>
+<doc>Returns the first WebElement matching the given ``locator``.</doc>
+<status status="PASS" start="2025-06-18T12:55:13.900866" elapsed="0.009358"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2025-06-18T12:55:13.911063" level="INFO">Clicking element '&lt;selenium.webdriver.remote.webelement.WebElement (session="563f1267b8ec3964b79d92f003d98bb0", element="f.030C42536DF7838F89969EE8B7E21367.d.0291D281D87EDC75D0464CAC678E6432.e.41")&gt;'.</msg>
+<arg>${add_button}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-06-18T12:55:13.910862" elapsed="0.032095"/>
+</kw>
+<status status="PASS" start="2025-06-18T12:55:13.874410" elapsed="0.068638"/>
+</kw>
+<kw name="Verify Product Added To Cart" owner="checkout_keywords">
+<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
+<arg>xpath=//div[@class='cart-row']//span[@class='cart-item-title']</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2025-06-18T12:55:13.944904" elapsed="0.014294"/>
+</kw>
+<kw name="Get WebElements" owner="SeleniumLibrary">
+<msg time="2025-06-18T12:55:13.970525" level="INFO">${cart_title_elements} = [&lt;selenium.webdriver.remote.webelement.WebElement (session="563f1267b8ec3964b79d92f003d98bb0", element="f.030C42536DF7838F89969EE8B7E21367.d.0291D281D87EDC75D0464CAC678E6432.e.46")&gt;]</msg>
+<var>${cart_title_elements}</var>
+<arg>xpath=//div[@class='cart-row']//span[@class='cart-item-title']</arg>
+<doc>Returns a list of WebElement objects matching the ``locator``.</doc>
+<status status="PASS" start="2025-06-18T12:55:13.959359" elapsed="0.011195"/>
+</kw>
+<kw name="Create List" owner="BuiltIn">
+<msg time="2025-06-18T12:55:13.970740" level="INFO">${cart_titles} = []</msg>
+<var>${cart_titles}</var>
+<doc>Returns a list containing given items.</doc>
+<status status="PASS" start="2025-06-18T12:55:13.970659" elapsed="0.000093"/>
+</kw>
+<for flavor="IN">
+<iter>
+<kw name="Get Text" owner="SeleniumLibrary">
+<msg time="2025-06-18T12:55:13.976204" level="INFO">${cart_title} = Samsung Galaxy A32, 128GB, White</msg>
+<var>${cart_title}</var>
+<arg>${element}</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-06-18T12:55:13.971069" elapsed="0.005163"/>
+</kw>
+<kw name="Append To List" owner="Collections">
+<arg>${cart_titles}</arg>
+<arg>${cart_title}</arg>
+<doc>Adds ``values`` to the end of ``list``.</doc>
+<status status="PASS" start="2025-06-18T12:55:13.976373" elapsed="0.000126"/>
+</kw>
+<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="563f1267b8ec3964b79d92f003d98bb0", element="f.030C42536DF7838F89969EE8B7E21367.d.0291D281D87EDC75D0464CAC678E6432.e.46")&gt;</var>
+<status status="PASS" start="2025-06-18T12:55:13.970996" elapsed="0.005529"/>
+</iter>
+<var>${element}</var>
+<value>@{cart_title_elements}</value>
+<status status="PASS" start="2025-06-18T12:55:13.970806" elapsed="0.005754"/>
+</for>
+<kw name="Catenate" owner="BuiltIn">
+<msg time="2025-06-18T12:55:13.976722" level="INFO">${cart_titles_str} = Samsung Galaxy A32, 128GB, White</msg>
+<var>${cart_titles_str}</var>
+<arg>SEPARATOR=,</arg>
+<arg>@{cart_titles}</arg>
+<doc>Catenates the given items together and returns the resulted string.</doc>
+<status status="PASS" start="2025-06-18T12:55:13.976632" elapsed="0.000103"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>\n&gt;&gt;&gt; Produk dalam keranjang: ${cart_titles_str}</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2025-06-18T12:55:13.976784" elapsed="0.000098"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<arg>${cart_titles_str}</arg>
+<arg>${PRODUCT_TITLE}</arg>
+<doc>Fails if ``container`` does not contain ``item`` one or more times.</doc>
+<status status="PASS" start="2025-06-18T12:55:13.976983" elapsed="0.000140"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>\n&gt;&gt;&gt; Produk berhasil ditambahkan ke keranjang: ${PRODUCT_TITLE}</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2025-06-18T12:55:13.977179" elapsed="0.000106"/>
+</kw>
+<status status="PASS" start="2025-06-18T12:55:13.944585" elapsed="0.032756"/>
+</kw>
+<kw name="Proceed To Checkout" owner="checkout_keywords">
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2025-06-18T12:55:13.977738" level="INFO">Clicking element 'xpath=//*[@id="prooood"]/section[1]/button'.</msg>
+<arg>xpath=//*[@id="prooood"]/section[1]/button</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-06-18T12:55:13.977629" elapsed="0.030801"/>
+</kw>
+<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
+<arg>id=shipping-address</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2025-06-18T12:55:14.008548" elapsed="0.004649"/>
+</kw>
+<status status="PASS" start="2025-06-18T12:55:13.977466" elapsed="0.035781"/>
+</kw>
+<kw name="Filling Shipping Address" owner="checkout_keywords">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-06-18T12:55:14.013586" level="INFO">Typing text '+6282261000000' into text field 'name=phone'.</msg>
+<arg>name=phone</arg>
+<arg>+6282261000000</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-06-18T12:55:14.013501" elapsed="0.038813"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-06-18T12:55:14.052560" level="INFO">Typing text 'Sample City' into text field 'name=street'.</msg>
+<arg>name=street</arg>
+<arg>Sample City</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-06-18T12:55:14.052435" elapsed="0.031813"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-06-18T12:55:14.084470" level="INFO">Typing text '12345' into text field 'name=city'.</msg>
+<arg>name=city</arg>
+<arg>12345</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-06-18T12:55:14.084356" elapsed="0.031242"/>
+</kw>
+<kw name="Select From List By Label" owner="SeleniumLibrary">
+<msg time="2025-06-18T12:55:14.115851" level="INFO">Selecting options from selection list 'id=countries_dropdown_menu' by label Indonesia.</msg>
+<arg>id=countries_dropdown_menu</arg>
+<arg>Indonesia</arg>
+<doc>Selects options from selection list ``locator`` by ``labels``.</doc>
+<status status="PASS" start="2025-06-18T12:55:14.115726" elapsed="0.045150"/>
+</kw>
+<status status="PASS" start="2025-06-18T12:55:14.013365" elapsed="0.147583"/>
+</kw>
+<kw name="Submit Checkout" owner="checkout_keywords">
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2025-06-18T12:55:14.161360" level="INFO">Clicking button 'id=submitOrderBtn'.</msg>
+<arg>id=submitOrderBtn</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2025-06-18T12:55:14.161259" elapsed="0.034253"/>
+</kw>
+<status status="PASS" start="2025-06-18T12:55:14.161105" elapsed="0.034476"/>
+</kw>
+<kw name="Verify Checkout Success" owner="checkout_keywords">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id=message</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-06-18T12:55:14.195987" elapsed="0.010006"/>
+</kw>
+<kw name="Get Text" owner="SeleniumLibrary">
+<msg time="2025-06-18T12:55:14.212137" level="INFO">${message} = Congrats! Your order of $286.99 has been registered and will be shipped to Sample City, 12345 - Indonesia.</msg>
+<var>${message}</var>
+<arg>id=message</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-06-18T12:55:14.206109" elapsed="0.006054"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<arg>${message}</arg>
+<arg>Congrats! Your order of</arg>
+<doc>Fails if ``container`` does not contain ``item`` one or more times.</doc>
+<status status="PASS" start="2025-06-18T12:55:14.212309" elapsed="0.000091"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<arg>${message}</arg>
+<arg>has been registered and will be shipped to</arg>
+<doc>Fails if ``container`` does not contain ``item`` one or more times.</doc>
+<status status="PASS" start="2025-06-18T12:55:14.212449" elapsed="0.000063"/>
+</kw>
+<status status="PASS" start="2025-06-18T12:55:14.195766" elapsed="0.016778"/>
+</kw>
+<doc>This test case adds a random product to the cart and proceeds to checkout.</doc>
+<status status="PASS" start="2025-06-18T12:55:13.873904" elapsed="0.338726"/>
+</test>
+<kw name="Close Browser" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2025-06-18T12:55:14.212910" elapsed="0.089885"/>
+</kw>
+<status status="PASS" start="2025-06-18T12:55:01.922726" elapsed="12.380123"/>
+</suite>
+<suite id="s1-s2" name="Login Test" source="/Users/haniapn/Documents/LEARNING/ROBOT FRAMEWORK/ecommerce/tests/login_test.robot">
+<kw name="Open Browser To Login Page" owner="login_keywords" type="SETUP">
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2025-06-18T12:55:14.305392" level="INFO">${options} = &lt;selenium.webdriver.chrome.options.Options object at 0x106967590&gt;</msg>
+<var>${options}</var>
+<arg>sys.modules['selenium.webdriver'].ChromeOptions()</arg>
+<arg>sys, selenium.webdriver</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2025-06-18T12:55:14.305232" elapsed="0.000175"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--headless</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="PASS" start="2025-06-18T12:55:14.305460" elapsed="0.000056"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--no-sandbox</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="PASS" start="2025-06-18T12:55:14.305557" elapsed="0.000045"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--disable-dev-shm-usage</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="PASS" start="2025-06-18T12:55:14.305641" elapsed="0.000047"/>
+</kw>
+<kw name="Create Webdriver" owner="SeleniumLibrary">
+<msg time="2025-06-18T12:55:14.305805" level="INFO">Creating an instance of the Chrome WebDriver.</msg>
+<arg>Chrome</arg>
+<arg>options=${options}</arg>
+<doc>Creates an instance of Selenium WebDriver.</doc>
+<status status="PASS" start="2025-06-18T12:55:14.305733" elapsed="0.436034"/>
+</kw>
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2025-06-18T12:55:14.742887" level="INFO">Opening url 'https://qa-practice.netlify.app/auth_ecommerce'</msg>
+<arg>${LOGIN_URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2025-06-18T12:55:14.742340" elapsed="5.903720"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2025-06-18T12:55:20.646402" elapsed="0.022183"/>
+</kw>
+<status status="PASS" start="2025-06-18T12:55:14.305133" elapsed="6.363617"/>
+</kw>
+<test id="s1-s2-t1" name="Login With Valid Credentials" line="8">
+<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
+<arg>id=loginSection</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2025-06-18T12:55:20.669617" elapsed="0.011715"/>
+</kw>
+<kw name="Input Login Credentials" owner="login_keywords">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-06-18T12:55:20.683583" level="INFO">Typing text 'admin@admin.com' into text field 'id=email'.</msg>
+<arg>id=email</arg>
+<arg>${EMAIL}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-06-18T12:55:20.682936" elapsed="0.121450"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-06-18T12:55:20.804659" level="INFO">Typing text 'admin123' into text field 'id=password'.</msg>
+<arg>id=password</arg>
+<arg>${PASSWORD}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-06-18T12:55:20.804504" elapsed="0.079979"/>
+</kw>
+<status status="PASS" start="2025-06-18T12:55:20.682456" elapsed="0.202096"/>
+</kw>
+<kw name="Submit Form" owner="login_keywords">
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2025-06-18T12:55:20.884934" level="INFO">Clicking button 'id=submitLoginBtn'.</msg>
+<arg>id=submitLoginBtn</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2025-06-18T12:55:20.884838" elapsed="0.040874"/>
+</kw>
+<status status="PASS" start="2025-06-18T12:55:20.884695" elapsed="0.041086"/>
+</kw>
+<kw name="Page Should Contain" owner="SeleniumLibrary">
+<msg time="2025-06-18T12:55:20.938431" level="INFO">Current page contains text 'SHOPPING CART'.</msg>
+<arg>SHOPPING CART</arg>
+<doc>Verifies that current page contains ``text``.</doc>
+<status status="PASS" start="2025-06-18T12:55:20.925907" elapsed="0.012719"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2025-06-18T12:55:20.939040" level="INFO">Clicking element 'xpath=//a[@id="logout"]'.</msg>
+<arg>xpath=//a[@id="logout"]</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-06-18T12:55:20.938846" elapsed="0.615841"/>
+</kw>
+<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
+<arg>id=loginSection</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2025-06-18T12:55:21.556564" elapsed="0.026624"/>
+</kw>
+<doc>This test case logs in with valid credentials and verifies the welcome message.</doc>
+<status status="PASS" start="2025-06-18T12:55:20.668908" elapsed="0.914640"/>
+</test>
+<test id="s1-s2-t2" name="Login With Invalid Credentials" line="18">
+<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
+<arg>id=loginSection</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2025-06-18T12:55:21.584407" elapsed="0.005766"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-06-18T12:55:21.590680" level="INFO">Typing text 'invalid@example.com' into text field 'id=email'.</msg>
+<arg>id=email</arg>
+<arg>invalid@example.com</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-06-18T12:55:21.590432" elapsed="0.044121"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-06-18T12:55:21.634852" level="INFO">Typing text 'wrongpassword' into text field 'id=password'.</msg>
+<arg>id=password</arg>
+<arg>wrongpassword</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-06-18T12:55:21.634717" elapsed="0.040091"/>
+</kw>
+<kw name="Submit Form" owner="login_keywords">
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2025-06-18T12:55:21.675353" level="INFO">Clicking button 'id=submitLoginBtn'.</msg>
+<arg>id=submitLoginBtn</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2025-06-18T12:55:21.675253" elapsed="0.036788"/>
+</kw>
+<status status="PASS" start="2025-06-18T12:55:21.675085" elapsed="0.037029"/>
+</kw>
+<kw name="Page Should Contain" owner="SeleniumLibrary">
+<msg time="2025-06-18T12:55:21.720704" level="INFO">Current page contains text 'Bad credentials! Please try again! Make sure that you've registered.'.</msg>
+<arg>Bad credentials! Please try again! Make sure that you've registered.</arg>
+<doc>Verifies that current page contains ``text``.</doc>
+<status status="PASS" start="2025-06-18T12:55:21.712242" elapsed="0.008530"/>
+</kw>
+<doc>This test case attempts to log in with invalid credentials and verifies the error message.</doc>
+<status status="PASS" start="2025-06-18T12:55:21.583931" elapsed="0.137618"/>
+</test>
+<test id="s1-s2-t3" name="Login With Empty Credentials" line="27">
+<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
+<arg>id=loginSection</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2025-06-18T12:55:21.722387" elapsed="0.003407"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-06-18T12:55:21.726311" level="INFO">Typing text '' into text field 'id=email'.</msg>
+<arg>id=email</arg>
+<arg>${EMPTY}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-06-18T12:55:21.725935" elapsed="0.028601"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-06-18T12:55:21.755212" level="INFO">Typing text '' into text field 'id=password'.</msg>
+<arg>id=password</arg>
+<arg>${EMPTY}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-06-18T12:55:21.754811" elapsed="0.032150"/>
+</kw>
+<kw name="Submit Form" owner="login_keywords">
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2025-06-18T12:55:21.787374" level="INFO">Clicking button 'id=submitLoginBtn'.</msg>
+<arg>id=submitLoginBtn</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2025-06-18T12:55:21.787282" elapsed="0.030987"/>
+</kw>
+<status status="PASS" start="2025-06-18T12:55:21.787136" elapsed="0.031198"/>
+</kw>
+<kw name="Page Should Contain" owner="SeleniumLibrary">
+<msg time="2025-06-18T12:55:21.823233" level="INFO">Current page contains text 'Bad credentials! Please try again! Make sure that you've registered.'.</msg>
+<arg>Bad credentials! Please try again! Make sure that you've registered.</arg>
+<doc>Verifies that current page contains ``text``.</doc>
+<status status="PASS" start="2025-06-18T12:55:21.818441" elapsed="0.004853"/>
+</kw>
+<doc>This test case attempts to log in with empty credentials and verifies the error message.</doc>
+<status status="PASS" start="2025-06-18T12:55:21.722031" elapsed="0.101397"/>
+</test>
+<test id="s1-s2-t4" name="Login With Missing Password" line="35">
+<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
+<arg>id=loginSection</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2025-06-18T12:55:21.823828" elapsed="0.003064"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-06-18T12:55:21.827084" level="INFO">Typing text 'admin@admin.com' into text field 'id=email'.</msg>
+<arg>id=email</arg>
+<arg>${EMAIL}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-06-18T12:55:21.826986" elapsed="0.032054"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-06-18T12:55:21.859471" level="INFO">Typing text '' into text field 'id=password'.</msg>
+<arg>id=password</arg>
+<arg>${EMPTY}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-06-18T12:55:21.859197" elapsed="0.030272"/>
+</kw>
+<kw name="Submit Form" owner="login_keywords">
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2025-06-18T12:55:21.889924" level="INFO">Clicking button 'id=submitLoginBtn'.</msg>
+<arg>id=submitLoginBtn</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2025-06-18T12:55:21.889819" elapsed="0.033277"/>
+</kw>
+<status status="PASS" start="2025-06-18T12:55:21.889658" elapsed="0.033505"/>
+</kw>
+<kw name="Page Should Contain" owner="SeleniumLibrary">
+<msg time="2025-06-18T12:55:21.927419" level="INFO">Current page contains text 'Bad credentials! Please try again! Make sure that you've registered.'.</msg>
+<arg>Bad credentials! Please try again! Make sure that you've registered.</arg>
+<doc>Verifies that current page contains ``text``.</doc>
+<status status="PASS" start="2025-06-18T12:55:21.923281" elapsed="0.004175"/>
+</kw>
+<doc>This test case attempts to log in with a missing password and verifies the error message.</doc>
+<status status="PASS" start="2025-06-18T12:55:21.823533" elapsed="0.104021"/>
+</test>
+<test id="s1-s2-t5" name="Login With Missing Email" line="43">
+<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
+<arg>id=loginSection</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2025-06-18T12:55:21.927912" elapsed="0.002831"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-06-18T12:55:21.931058" level="INFO">Typing text '' into text field 'id=email'.</msg>
+<arg>id=email</arg>
+<arg>${EMPTY}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-06-18T12:55:21.930834" elapsed="0.028937"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-06-18T12:55:21.960059" level="INFO">Typing text 'admin123' into text field 'id=password'.</msg>
+<arg>id=password</arg>
+<arg>${PASSWORD}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-06-18T12:55:21.959916" elapsed="0.031750"/>
+</kw>
+<kw name="Submit Form" owner="login_keywords">
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2025-06-18T12:55:21.992204" level="INFO">Clicking button 'id=submitLoginBtn'.</msg>
+<arg>id=submitLoginBtn</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2025-06-18T12:55:21.991972" elapsed="0.029500"/>
+</kw>
+<status status="PASS" start="2025-06-18T12:55:21.991835" elapsed="0.029711"/>
+</kw>
+<kw name="Page Should Contain" owner="SeleniumLibrary">
+<msg time="2025-06-18T12:55:22.026530" level="INFO">Current page contains text 'Bad credentials! Please try again! Make sure that you've registered.'.</msg>
+<arg>Bad credentials! Please try again! Make sure that you've registered.</arg>
+<doc>Verifies that current page contains ``text``.</doc>
+<status status="PASS" start="2025-06-18T12:55:22.021671" elapsed="0.004915"/>
+</kw>
+<doc>This test case attempts to log in with a missing email and verifies the error message.</doc>
+<status status="PASS" start="2025-06-18T12:55:21.927654" elapsed="0.099053"/>
+</test>
+<test id="s1-s2-t6" name="Login With Invalid Email Format" line="51">
+<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
+<arg>id=loginSection</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2025-06-18T12:55:22.027067" elapsed="0.003185"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-06-18T12:55:22.030462" level="INFO">Typing text 'invalid-email-format' into text field 'id=email'.</msg>
+<arg>id=email</arg>
+<arg>invalid-email-format</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-06-18T12:55:22.030363" elapsed="0.039555"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-06-18T12:55:22.070265" level="INFO">Typing text 'admin123' into text field 'id=password'.</msg>
+<arg>id=password</arg>
+<arg>${PASSWORD}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-06-18T12:55:22.070072" elapsed="0.047724"/>
+</kw>
+<kw name="Submit Form" owner="login_keywords">
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2025-06-18T12:55:22.118210" level="INFO">Clicking button 'id=submitLoginBtn'.</msg>
+<arg>id=submitLoginBtn</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2025-06-18T12:55:22.118113" elapsed="0.033745"/>
+</kw>
+<status status="PASS" start="2025-06-18T12:55:22.117975" elapsed="0.033950"/>
+</kw>
+<kw name="Page Should Contain" owner="SeleniumLibrary">
+<msg time="2025-06-18T12:55:22.156731" level="INFO">Current page contains text 'Bad credentials! Please try again! Make sure that you've registered.'.</msg>
+<arg>Bad credentials! Please try again! Make sure that you've registered.</arg>
+<doc>Verifies that current page contains ``text``.</doc>
+<status status="PASS" start="2025-06-18T12:55:22.152032" elapsed="0.004760"/>
+</kw>
+<doc>This test case attempts to log in with an invalid email format and verifies the error message.</doc>
+<status status="PASS" start="2025-06-18T12:55:22.026807" elapsed="0.130141"/>
+</test>
+<test id="s1-s2-t7" name="Login With Short Password" line="59">
+<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
+<arg>id=loginSection</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2025-06-18T12:55:22.157998" elapsed="0.003725"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-06-18T12:55:22.162071" level="INFO">Typing text 'admin@admin.com' into text field 'id=email'.</msg>
+<arg>id=email</arg>
+<arg>${EMAIL}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-06-18T12:55:22.161872" elapsed="0.033424"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-06-18T12:55:22.195594" level="INFO">Typing text 'short' into text field 'id=password'.</msg>
+<arg>id=password</arg>
+<arg>short</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-06-18T12:55:22.195456" elapsed="0.036570"/>
+</kw>
+<kw name="Submit Form" owner="login_keywords">
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2025-06-18T12:55:22.232429" level="INFO">Clicking button 'id=submitLoginBtn'.</msg>
+<arg>id=submitLoginBtn</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2025-06-18T12:55:22.232337" elapsed="0.034581"/>
+</kw>
+<status status="PASS" start="2025-06-18T12:55:22.232196" elapsed="0.034788"/>
+</kw>
+<kw name="Page Should Contain" owner="SeleniumLibrary">
+<msg time="2025-06-18T12:55:22.271234" level="INFO">Current page contains text 'Bad credentials! Please try again! Make sure that you've registered.'.</msg>
+<arg>Bad credentials! Please try again! Make sure that you've registered.</arg>
+<doc>Verifies that current page contains ``text``.</doc>
+<status status="PASS" start="2025-06-18T12:55:22.267107" elapsed="0.004162"/>
+</kw>
+<doc>This test case attempts to log in with a short password and verifies the error message.</doc>
+<status status="PASS" start="2025-06-18T12:55:22.157440" elapsed="0.113922"/>
+</test>
+<test id="s1-s2-t8" name="Login With Long Password" line="67">
+<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
+<arg>id=loginSection</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2025-06-18T12:55:22.271729" elapsed="0.004232"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-06-18T12:55:22.276238" level="INFO">Typing text 'admin@admin.com' into text field 'id=email'.</msg>
+<arg>id=email</arg>
+<arg>${EMAIL}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-06-18T12:55:22.276098" elapsed="0.031541"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-06-18T12:55:22.307906" level="INFO">Typing text 'thisisaverylongpasswordthatshouldnotbeaccepted' into text field 'id=password'.</msg>
+<arg>id=password</arg>
+<arg>thisisaverylongpasswordthatshouldnotbeaccepted</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-06-18T12:55:22.307782" elapsed="0.041736"/>
+</kw>
+<kw name="Submit Form" owner="login_keywords">
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2025-06-18T12:55:22.349926" level="INFO">Clicking button 'id=submitLoginBtn'.</msg>
+<arg>id=submitLoginBtn</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2025-06-18T12:55:22.349834" elapsed="0.030833"/>
+</kw>
+<status status="PASS" start="2025-06-18T12:55:22.349700" elapsed="0.031031"/>
+</kw>
+<kw name="Page Should Contain" owner="SeleniumLibrary">
+<msg time="2025-06-18T12:55:22.384839" level="INFO">Current page contains text 'Bad credentials! Please try again! Make sure that you've registered.'.</msg>
+<arg>Bad credentials! Please try again! Make sure that you've registered.</arg>
+<doc>Verifies that current page contains ``text``.</doc>
+<status status="PASS" start="2025-06-18T12:55:22.380839" elapsed="0.004032"/>
+</kw>
+<doc>This test case attempts to log in with a long password and verifies the error message.</doc>
+<status status="PASS" start="2025-06-18T12:55:22.271519" elapsed="0.113443"/>
+</test>
+<test id="s1-s2-t9" name="Login With SQL Injection Attempt" line="75">
+<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
+<arg>id=loginSection</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2025-06-18T12:55:22.385258" elapsed="0.003554"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-06-18T12:55:22.389219" level="INFO">Typing text 'admin@admin.com' into text field 'id=email'.</msg>
+<arg>id=email</arg>
+<arg>${EMAIL}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-06-18T12:55:22.389027" elapsed="0.035991"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-06-18T12:55:22.425280" level="INFO">Typing text '' OR '1'='1' into text field 'id=password'.</msg>
+<arg>id=password</arg>
+<arg>' OR '1'='1</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-06-18T12:55:22.425158" elapsed="0.035030"/>
+</kw>
+<kw name="Submit Form" owner="login_keywords">
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2025-06-18T12:55:22.460586" level="INFO">Clicking button 'id=submitLoginBtn'.</msg>
+<arg>id=submitLoginBtn</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2025-06-18T12:55:22.460493" elapsed="0.028972"/>
+</kw>
+<status status="PASS" start="2025-06-18T12:55:22.460360" elapsed="0.029177"/>
+</kw>
+<kw name="Page Should Contain" owner="SeleniumLibrary">
+<msg time="2025-06-18T12:55:22.493777" level="INFO">Current page contains text 'Bad credentials! Please try again! Make sure that you've registered.'.</msg>
+<arg>Bad credentials! Please try again! Make sure that you've registered.</arg>
+<doc>Verifies that current page contains ``text``.</doc>
+<status status="PASS" start="2025-06-18T12:55:22.489656" elapsed="0.004160"/>
+</kw>
+<doc>This test case attempts to log in with an SQL injection string and verifies the error message.</doc>
+<status status="PASS" start="2025-06-18T12:55:22.385061" elapsed="0.108855"/>
+</test>
+<test id="s1-s2-t10" name="Login With XSS Attempt" line="83">
+<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
+<arg>id=loginSection</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2025-06-18T12:55:22.494210" elapsed="0.002903"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-06-18T12:55:22.497326" level="INFO">Typing text 'admin@admin.com' into text field 'id=email'.</msg>
+<arg>id=email</arg>
+<arg>${EMAIL}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-06-18T12:55:22.497216" elapsed="0.031679"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-06-18T12:55:22.529165" level="INFO">Typing text '&lt;script&gt;alert('XSS')&lt;/script&gt;' into text field 'id=password'.</msg>
+<arg>id=password</arg>
+<arg>&lt;script&gt;alert('XSS')&lt;/script&gt;</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-06-18T12:55:22.529044" elapsed="0.039418"/>
+</kw>
+<kw name="Submit Form" owner="login_keywords">
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2025-06-18T12:55:22.568923" level="INFO">Clicking button 'id=submitLoginBtn'.</msg>
+<arg>id=submitLoginBtn</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2025-06-18T12:55:22.568825" elapsed="0.031223"/>
+</kw>
+<status status="PASS" start="2025-06-18T12:55:22.568689" elapsed="0.031425"/>
+</kw>
+<kw name="Page Should Contain" owner="SeleniumLibrary">
+<msg time="2025-06-18T12:55:22.604314" level="INFO">Current page contains text 'Bad credentials! Please try again! Make sure that you've registered.'.</msg>
+<arg>Bad credentials! Please try again! Make sure that you've registered.</arg>
+<doc>Verifies that current page contains ``text``.</doc>
+<status status="PASS" start="2025-06-18T12:55:22.600221" elapsed="0.004132"/>
+</kw>
+<doc>This test case attempts to log in with an XSS attack string and verifies the error message.</doc>
+<status status="PASS" start="2025-06-18T12:55:22.494019" elapsed="0.110432"/>
+</test>
+<kw name="Close Browser" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2025-06-18T12:55:22.605066" elapsed="0.068625"/>
+</kw>
+<status status="PASS" start="2025-06-18T12:55:14.303206" elapsed="8.370541"/>
+</suite>
+<status status="PASS" start="2025-06-18T12:55:01.914737" elapsed="20.759455"/>
+</suite>
+<statistics>
+<total>
+<stat pass="11" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Tests" id="s1" pass="11" fail="0" skip="0">Tests</stat>
+<stat name="Checkout Test" id="s1-s1" pass="1" fail="0" skip="0">Tests.Checkout Test</stat>
+<stat name="Login Test" id="s1-s2" pass="10" fail="0" skip="0">Tests.Login Test</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>
